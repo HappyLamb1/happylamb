@@ -75,8 +75,9 @@ export function Header() {
                 key={item.to}
                 to={item.to}
                 activeOptions={{ exact: item.to === "/" }}
-                activeProps={{ 
-                  className: "text-foreground dark:text-white after:w-4/5 after:bg-foreground dark:after:bg-white" 
+                activeProps={{
+                  className:
+                    "text-foreground dark:text-white after:w-4/5 after:bg-foreground dark:after:bg-white",
                 }}
                 className="relative px-3 xl:px-5 py-2 xl:py-2.5 text-[0.65rem] xl:text-[0.8rem] tracking-[0.15em] uppercase text-muted-foreground dark:text-zinc-400 transition-all duration-300 hover:text-foreground dark:hover:text-white
                   after:absolute after:bottom-1 after:left-1/2 after:h-[2px] after:w-0 after:-translate-x-1/2 after:bg-foreground dark:after:bg-white after:transition-all after:duration-300 after:ease-out hover:after:w-4/5"
@@ -101,7 +102,11 @@ export function Header() {
               onClick={() => setOpen((v) => !v)}
               className="grid h-9 w-9 sm:h-10 sm:w-10 lg:h-11 lg:w-11 place-items-center rounded-full border border-border/60 dark:border-zinc-700 text-foreground/60 dark:text-zinc-400 transition-all duration-200 hover:border-foreground/30 dark:hover:border-zinc-500 hover:text-foreground dark:hover:text-white lg:hidden"
             >
-              {open ? <X className="h-4 w-4 sm:h-4.5 sm:w-4.5 lg:h-5 lg:w-5" /> : <Menu className="h-4 w-4 sm:h-4.5 sm:w-4.5 lg:h-5 lg:w-5" />}
+              {open ? (
+                <X className="h-4 w-4 sm:h-4.5 sm:w-4.5 lg:h-5 lg:w-5" />
+              ) : (
+                <Menu className="h-4 w-4 sm:h-4.5 sm:w-4.5 lg:h-5 lg:w-5" />
+              )}
             </button>
           </div>
         </div>
@@ -118,8 +123,9 @@ export function Header() {
                 key={item.to}
                 to={item.to}
                 onClick={() => setOpen(false)}
-                activeProps={{ 
-                  className: "border-foreground/70 text-foreground dark:border-white dark:text-white" 
+                activeProps={{
+                  className:
+                    "border-foreground/70 text-foreground dark:border-white dark:text-white",
                 }}
                 className="w-full max-w-xs rounded-xl border border-border/30 dark:border-zinc-700 py-3.5 sm:py-4 lg:py-5 text-center text-[0.75rem] sm:text-[0.8rem] lg:text-[0.9rem] tracking-[0.2em] uppercase text-foreground/70 dark:text-zinc-400 transition-all duration-200 hover:border-border/60 dark:hover:border-zinc-500 hover:bg-foreground/5 dark:hover:bg-zinc-800 hover:text-foreground dark:hover:text-white"
                 style={{

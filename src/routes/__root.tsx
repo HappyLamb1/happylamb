@@ -24,9 +24,7 @@ function NotFoundComponent() {
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
 
-        <h2 className="mt-4 text-xl font-semibold text-foreground">
-          Page not found
-        </h2>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
 
         <p className="mt-2 text-sm text-muted-foreground">
           The page you're looking for doesn't exist or has been moved.
@@ -45,13 +43,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({
-  error,
-  reset,
-}: {
-  error: Error;
-  reset: () => void;
-}) {
+function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
 
   const router = useRouter();
@@ -70,8 +62,7 @@ function ErrorComponent({
         </h1>
 
         <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back
-          home.
+          Something went wrong on our end. You can try refreshing or head back home.
         </p>
 
         <div className="mt-6 flex flex-wrap justify-center gap-2">
@@ -97,111 +88,108 @@ function ErrorComponent({
   );
 }
 
-export const Route =
-  createRootRouteWithContext<{ queryClient: QueryClient }>()({
-    head: () => ({
-      meta: [
-        { charSet: "utf-8" },
-        {
-          name: "viewport",
-          content: "width=device-width, initial-scale=1",
-        },
-        {
-          name: "title",
-          content:
-            "HappyLamb Production — Advertising & Film Production Studio",
-        },
-        {
-          name: "description",
-          content:
-            "HappyLamb Production is a premium advertising, film production, photography and branding studio for ambitious brands.",
-        },
-        {
-          name: "author",
-          content: "HappyLamb Production",
-        },
-        {
-          property: "og:site_name",
-          content: "HappyLamb Production",
-        },
-        {
-          property: "og:type",
-          content: "website",
-        },
-        {
-          name: "twitter:card",
-          content: "summary_large_image",
-        },
-      ],
+export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  head: () => ({
+    meta: [
+      { charSet: "utf-8" },
+      {
+        name: "viewport",
+        content: "width=device-width, initial-scale=1",
+      },
+      {
+        name: "title",
+        content: "HappyLamb Production — Advertising & Film Production Studio",
+      },
+      {
+        name: "description",
+        content:
+          "HappyLamb Production is a premium advertising, film production, photography and branding studio for ambitious brands.",
+      },
+      {
+        name: "author",
+        content: "HappyLamb Production",
+      },
+      {
+        property: "og:site_name",
+        content: "HappyLamb Production",
+      },
+      {
+        property: "og:type",
+        content: "website",
+      },
+      {
+        name: "twitter:card",
+        content: "summary_large_image",
+      },
+    ],
 
-      links: [
-        {
-          rel: "stylesheet",
-          href: appCss,
-        },
+    links: [
+      {
+        rel: "stylesheet",
+        href: appCss,
+      },
 
-        // Favicon
-        {
-          rel: "mask-icon",
-          href: "/favicon.png",
-          color: "#000000",
-        },
+      // Favicon
+      {
+        rel: "mask-icon",
+        href: "/favicon.png",
+        color: "#000000",
+      },
 
-        {
-          rel: "icon",
-          href: "/web-app-manifest-512x512.png",
-          type: "image/png",
-        },
+      {
+        rel: "icon",
+        href: "/web-app-manifest-512x512.png",
+        type: "image/png",
+      },
 
-        // Google Fonts
-        {
-          rel: "preconnect",
-          href: "https://fonts.googleapis.com",
-        },
+      // Google Fonts
+      {
+        rel: "preconnect",
+        href: "https://fonts.googleapis.com",
+      },
 
-        {
-          rel: "preconnect",
-          href: "https://fonts.gstatic.com",
-          crossOrigin: "anonymous",
-        },
+      {
+        rel: "preconnect",
+        href: "https://fonts.gstatic.com",
+        crossOrigin: "anonymous",
+      },
 
-        {
-          rel: "stylesheet",
-          href:
-            "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;500;600&family=Inter:wght@300;400;500;600;700&display=swap",
-        },
-      ],
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;500;600&family=Inter:wght@300;400;500;600;700&display=swap",
+      },
+    ],
 
-      scripts: [
-        {
-          type: "application/ld+json",
-          children: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "LocalBusiness",
-            name: "HappyLamb Production",
-            description:
-              "Premium advertising, film production, product photography and branding studio.",
-            address: {
-              "@type": "PostalAddress",
-              streetAddress: "Studio 04, Creative Quarter",
-              addressLocality: "Mumbai",
-              addressCountry: "IN",
-            },
-            telephone: "+91 9819778491",
-            email: "info@happylamb.in",
-          }),
-        },
-      ],
-    }),
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "LocalBusiness",
+          name: "HappyLamb Production",
+          description:
+            "Premium advertising, film production, product photography and branding studio.",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "Studio 04, Creative Quarter",
+            addressLocality: "Mumbai",
+            addressCountry: "IN",
+          },
+          telephone: "+91 9819778491",
+          email: "info@happylamb.in",
+        }),
+      },
+    ],
+  }),
 
-    shellComponent: RootShell,
+  shellComponent: RootShell,
 
-    component: RootComponent,
+  component: RootComponent,
 
-    notFoundComponent: NotFoundComponent,
+  notFoundComponent: NotFoundComponent,
 
-    errorComponent: ErrorComponent,
-  });
+  errorComponent: ErrorComponent,
+});
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
